@@ -2,6 +2,8 @@
 
 set -e
 
+cloud-init status --wait
+
 # Install required packages
 apt-get update -yq
 apt-get install python3-pip git -yq
