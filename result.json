@@ -14,16 +14,16 @@
     "virtualNetworks_vnet_name": {
       "type": "String"
     },
-    "virtualMachines_matebox_name": {
+    "virtualMachines_matebox_1_name": {
       "type": "String"
     },
-    "networkInterfaces_matebox_name": {
+    "networkInterfaces_matebox_1_name": {
       "type": "String"
     },
     "sshPublicKeys_linuxboxsshkey_name": {
       "type": "String"
     },
-    "publicIPAddresses_linuxboxpip_name": {
+    "publicIPAddresses_linuxboxpip_1_name": {
       "type": "String"
     },
     "networkSecurityGroups_defaultnsg_name": {
@@ -91,20 +91,20 @@
     {
       "type": "Microsoft.Network/publicIPAddresses",
       "apiVersion": "2026-03-01",
-      "name": "[parameters('publicIPAddresses_linuxboxpip_name')]",
+      "name": "[parameters('publicIPAddresses_linuxboxpip_1_name')]",
       "location": "denmarkeast",
       "sku": {
         "name": "Standard",
         "tier": "Regional"
       },
       "properties": {
-        "ipAddress": "9.205.249.193",
+        "ipAddress": "9.205.152.236",
         "publicIPAddressVersion": "IPv4",
         "publicIPAllocationMethod": "Static",
         "idleTimeoutInMinutes": 4,
         "dnsSettings": {
-          "domainNameLabel": "matetask176478821",
-          "fqdn": "matetask176478821.denmarkeast.cloudapp.azure.com"
+          "domainNameLabel": "matetask133545892-1",
+          "fqdn": "matetask133545892-1.denmarkeast.cloudapp.azure.com"
         },
         "ipTags": [],
         "ddosSettings": {
@@ -145,10 +145,10 @@
     {
       "type": "Microsoft.Compute/virtualMachines",
       "apiVersion": "2026-04-01",
-      "name": "[parameters('virtualMachines_matebox_name')]",
+      "name": "[parameters('virtualMachines_matebox_1_name')]",
       "location": "denmarkeast",
       "dependsOn": [
-        "[resourceId('Microsoft.Network/networkInterfaces', parameters('networkInterfaces_matebox_name'))]"
+        "[resourceId('Microsoft.Network/networkInterfaces', parameters('networkInterfaces_matebox_1_name'))]"
       ],
       "properties": {
         "hardwareProfile": {
@@ -163,12 +163,12 @@
           },
           "osDisk": {
             "osType": "Linux",
-            "name": "[concat(parameters('virtualMachines_matebox_name'), '_disk1_f2a1dc7bda7c4f67b7de137869ceb021')]",
+            "name": "[concat(parameters('virtualMachines_matebox_1_name'), '_disk1_50e6935c3ed54c35a560855f9a1919cd')]",
             "createOption": "FromImage",
             "caching": "ReadWrite",
             "managedDisk": {
               "storageAccountType": "Premium_LRS",
-              "id": "[resourceId('Microsoft.Compute/disks', concat(parameters('virtualMachines_matebox_name'), '_disk1_f2a1dc7bda7c4f67b7de137869ceb021'))]"
+              "id": "[resourceId('Microsoft.Compute/disks', concat(parameters('virtualMachines_matebox_1_name'), '_disk1_50e6935c3ed54c35a560855f9a1919cd'))]"
             },
             "deleteOption": "Detach",
             "diskSizeGB": 30
@@ -178,7 +178,7 @@
           "alignRegionalDisksToVMZone": false
         },
         "osProfile": {
-          "computerName": "[parameters('virtualMachines_matebox_name')]",
+          "computerName": "[parameters('virtualMachines_matebox_1_name')]",
           "linuxConfiguration": {
             "disablePasswordAuthentication": true,
             "ssh": {
@@ -207,7 +207,7 @@
         "networkProfile": {
           "networkInterfaces": [
             {
-              "id": "[resourceId('Microsoft.Network/networkInterfaces', parameters('networkInterfaces_matebox_name'))]"
+              "id": "[resourceId('Microsoft.Network/networkInterfaces', parameters('networkInterfaces_matebox_1_name'))]"
             }
           ]
         }
@@ -216,10 +216,10 @@
     {
       "type": "Microsoft.Compute/virtualMachines/extensions",
       "apiVersion": "2026-04-01",
-      "name": "[concat(parameters('virtualMachines_matebox_name'), '/CustomScript')]",
+      "name": "[concat(parameters('virtualMachines_matebox_1_name'), '/CustomScript')]",
       "location": "denmarkeast",
       "dependsOn": [
-        "[resourceId('Microsoft.Compute/virtualMachines', parameters('virtualMachines_matebox_name'))]"
+        "[resourceId('Microsoft.Compute/virtualMachines', parameters('virtualMachines_matebox_1_name'))]"
       ],
       "properties": {
         "autoUpgradeMinorVersion": true,
@@ -301,10 +301,10 @@
     {
       "type": "Microsoft.Network/networkInterfaces",
       "apiVersion": "2026-03-01",
-      "name": "[parameters('networkInterfaces_matebox_name')]",
+      "name": "[parameters('networkInterfaces_matebox_1_name')]",
       "location": "denmarkeast",
       "dependsOn": [
-        "[resourceId('Microsoft.Network/publicIPAddresses', parameters('publicIPAddresses_linuxboxpip_name'))]",
+        "[resourceId('Microsoft.Network/publicIPAddresses', parameters('publicIPAddresses_linuxboxpip_1_name'))]",
         "[resourceId('Microsoft.Network/virtualNetworks/subnets', parameters('virtualNetworks_vnet_name'), 'default')]",
         "[resourceId('Microsoft.Network/networkSecurityGroups', parameters('networkSecurityGroups_defaultnsg_name'))]"
       ],
@@ -312,13 +312,13 @@
       "properties": {
         "ipConfigurations": [
           {
-            "name": "[parameters('networkInterfaces_matebox_name')]",
-            "id": "[concat(resourceId('Microsoft.Network/networkInterfaces', parameters('networkInterfaces_matebox_name')), concat('/ipConfigurations/', parameters('networkInterfaces_matebox_name')))]",
+            "name": "[parameters('networkInterfaces_matebox_1_name')]",
+            "id": "[concat(resourceId('Microsoft.Network/networkInterfaces', parameters('networkInterfaces_matebox_1_name')), concat('/ipConfigurations/', parameters('networkInterfaces_matebox_1_name')))]",
             "properties": {
               "privateIPAddress": "10.0.0.4",
               "privateIPAllocationMethod": "Dynamic",
               "publicIPAddress": {
-                "id": "[resourceId('Microsoft.Network/publicIPAddresses', parameters('publicIPAddresses_linuxboxpip_name'))]"
+                "id": "[resourceId('Microsoft.Network/publicIPAddresses', parameters('publicIPAddresses_linuxboxpip_1_name'))]"
               },
               "subnet": {
                 "id": "[resourceId('Microsoft.Network/virtualNetworks/subnets', parameters('virtualNetworks_vnet_name'), 'default')]"
